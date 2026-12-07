@@ -1,353 +1,177 @@
 # GlowSnap
 
-<p align="center">
-  <img src="./packaging/io.github.libreglow.glowsnap.png" alt="GlowSnap Logo" width="128">
-</p>
+\<p align="center">   \<img src="./packaging/io.github.libreglow\.glowsnap.png" alt="GlowSnap Logo" width="128"> \</p>
 
-<p align="center">
-  <b>A modern open-source screenshot and visual editing tool for Linux.</b>
-  <br>
-  Capture, customize, and transform your screenshots into beautiful visuals with a simple and elegant workflow.
-</p>
+\<p align="center">   \<b>A modern open-source screenshot and visual editing tool for Linux.\</b>   \<br>   Capture, customize, and transform your screenshots into beautiful visuals with a simple and elegant workflow. \</p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/platform-Linux-blue">
-  <img src="https://img.shields.io/badge/license-MIT-green">
-  <img src="https://img.shields.io/badge/status-Stable%20-blue">
-</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/platform-Linux-blue](https://img.shields.io/badge/platform-Linux-blue)">
+&#x20; \<img src="[https://img.shields.io/badge/license-MIT-green](https://img.shields.io/badge/license-MIT-green)">
+&#x20; \<img src="[https://img.shields.io/badge/status-Stable-blue](https://img.shields.io/badge/status-Stable-blue)">
+\</p>
 
-<p align="center">
-  <img src="./docs/images/banner.png" alt="GlowSnap Banner">
-</p>
+\<p align="center">
+&#x20; \<img src="./docs/images/banner.png" alt="GlowSnap Banner">
+\</p>
 
-## About
+## 1. About
 
 GlowSnap is an open-source Linux productivity tool designed to make screenshots more powerful and beautiful.
 
-It helps you capture your screen, organize your screenshots, and turn them into polished visuals with modern editing tools, customizable styles, and a clean user experience.
+It helps you capture your screen, organize your screenshots, record activities, and turn raw captures into polished visuals using modern editing tools and a clean user experience.
 
 Built with simplicity and performance in mind, GlowSnap aims to bring a premium screenshot workflow to Linux.
 
-Turn raw code and screenshots into polished, professional assets in one click. Perfect for content creators, developers, and testers on Linux.
-<p align="center">
-  <img src="./docs/images/res.png" alt="GlowSnap">
-</p>
+\<p align="center">
+&#x20; \<img src="./docs/images/res.png" alt="GlowSnap">
+\</p>
 
-## Features
+## 2. Features
 
 ### Screenshot Studio
 
-- Full screen screenshots
-- Area selection capture
-- Screenshot gallery
-- Full-screen image viewer
+- Full-screen screenshots.
+- Area selection capture.
+- Screenshot gallery.
+- Full-screen image viewer.
 
-### Recroding tool
+### Screen Recording
 
-- Full screen record
-- Area selection for record
-- Record gallery
+- Full-screen recording.
+- Area selection recording.
+- Recording gallery.
 
 ### Visual Editor
 
-- Free drawing
-- Arrows and shapes
-- Text editing
-- Custom Properties
-- Crop tools
+- Free drawing.
+- Arrows and shapes.
+- Text editing.
+- Custom properties.
+- Image cropping tools.
 
----
+## 3. Screenshots
 
-## Screenshots
+\<p align="center">
+&#x20; \<img src="./docs/images/studio.png" width="800" alt="GlowSnap Studio">
+\</p>
 
-<p align="center">
-  <img src="./docs/images/studio.png" width="800" alt="GlowSnap Studio">
-</p>
+\<p align="center">
+&#x20; \<img src="./docs/images/editor.png" width="800" alt="GlowSnap Editor">
+\</p>
 
-<p align="center">
-  <img src="./docs/images/editor.png" width="800" alt="GlowSnap Editor">
-</p>
+## 4. Installation
 
----
+GlowSnap currently targets Linux.
 
-## Installation
+The application is in active development, and a Flatpak release is planned.
 
-### Linux
-
-GlowSnap is currently in active development.
-
-A Flatpak release is coming soon:
-
-```
+```text
 Coming soon on Flathub
 ```
 
----
-
-## Testing
-
-Run the complete validation with a single command:
-
-```bash
-./test.sh
-```
-
-That is the same entry point CI uses, so what passes locally passes on a pull
-request. It orchestrates two scripts that also work standalone:
-
-```text
-./test.sh
-    ├── ./scripts/test-frontend.sh   # lint, typecheck (app + tests), vitest, build
-    └── ./scripts/test-backend.sh    # gofmt, go vet, go test
-```
-
-```bash
-./test.sh              # everything
-./test.sh frontend     # frontend only
-./test.sh backend      # backend only
-```
-
-Each stage prints a banner, output is shown as-is, and the first failure stops
-the run with a non-zero exit code.
-
-### Where tests live
-
-All test code — helpers, fixtures, mocks, setup files and configuration — lives
-in the top-level [`tests/`](./tests) folder, never next to the source it covers:
-
-```text
-tests/
-├── backend/                # Go tests (mirrors the package layout)
-│   ├── app_test.go
-│   └── services/<pkg>/*_test.go
-└── frontend/               # Vitest + Testing Library suites
-    ├── test-setup.ts
-    ├── test-support/wails.ts
-    └── components/, lib/
-```
-
-Go requires a `_test.go` file to sit in the directory of the package it covers,
-so each one is a **symlink** from its package directory into `tests/backend/`.
-Edit the file under `tests/backend/`, never the symlink. `tests/` is its own Go
-module (`tests/go.mod`) so those sources stay out of the root module's `./...`
-pattern.
-
 ### Prerequisites
 
-Building and testing requires WebKitGTK 4.1 + GTK3 development libraries. On
-Debian/Ubuntu/Fedora you can install them with:
+Building requires WebKitGTK 4.1 and GTK3 development libraries.
+
+On supported Debian, Ubuntu, and Fedora systems:
 
 ```bash
 ./scripts/install-deps.sh --install
 ```
 
-Frontend dependencies use **npm** (`frontend/package-lock.json` is the
-authoritative lockfile):
+Install frontend dependencies:
 
 ```bash
 cd frontend && npm ci
 ```
 
-`./scripts/test-frontend.sh` runs `npm ci` automatically if `node_modules` is
-missing.
+## 5. Development & Testing
 
-### Backend (Go)
+GlowSnap uses automated testing and continuous integration to maintain code quality.
 
-```bash
-./scripts/test-backend.sh          # gofmt + go vet + go test
-
-# Or run the underlying commands directly:
-gofmt -l .                          # reports problems, never rewrites
-go vet -tags webkit2_41 ./...
-go test -count=1 -tags webkit2_41 ./...
-
-# One package, or one test
-go test -tags webkit2_41 ./services/settings -run TestSupportedResolutions
-```
-
-`third_party/` is excluded from the formatting check — it is a vendored copy of
-the Wails module pulled in by the `replace` directive in `go.mod`, not project
-source.
-
-> The `webkit2_41` build tag is required because Wails needs the WebKitGTK 4.1
-> API. Omitting it fails to compile.
-
-### Frontend (TypeScript)
+### Run Tests
 
 ```bash
-./scripts/test-frontend.sh         # lint + typecheck + vitest + build
+./test.sh              # Run all tests
+./test.sh frontend     # Frontend only
+./test.sh backend      # Backend only
 ```
 
-Or, from the `frontend` directory:
+### Test Stack
 
-```bash
-npm run typecheck        # tsc --noEmit (app sources)
-npm run typecheck:test   # tsc -p tsconfig.test.json (test sources)
-npm test                 # vitest run
-npm run test:watch       # re-run on change
-npm run test:coverage    # coverage report
-npm run build            # tsc + vite build
-```
+- **Frontend:** TypeScript, Vitest, Testing Library, Vite.
+- **Backend:** Go, gofmt, go vet, Go tests.
+- **CI:** GitHub Actions.
 
-Test sources are type-checked by a separate project (`frontend/tsconfig.test.json`)
-because `tsconfig.json` intentionally only covers `frontend/src`.
+Test files are organized under `tests/`, with frontend and backend tests separated.
 
-Run a single file or filter by name by passing the path or `-t` through Vitest:
+### Build with Docker
 
-```bash
-cd frontend
-npx vitest run ../tests/frontend/components/editor/Canvas.test.tsx
-npx vitest run -t "screencast"
-```
-
-Notes:
-
-- There is no linter configured yet. `npm run lint` is a placeholder, and
-  `test-frontend.sh` skips the step with a notice until an ESLint config is added.
-- Import app code with `@/…` and test helpers with `@tests/…`.
-- Konva cannot render in jsdom, so `Canvas.test.tsx` mocks `react-konva`. That
-  mock works because `frontend/vitest.config.ts` aliases `react-konva` to an
-  absolute path — without the alias the bare specifier fails to resolve from
-  `tests/frontend` and the real Konva loads.
-
-### Continuous integration
-
-[`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs on every pull
-request and every push to `main`. It has two independent jobs that execute in
-parallel and each call the very same script used locally:
-
-| Job       | Runs                        |
-| --------- | --------------------------- |
-| Frontend  | `./scripts/test-frontend.sh` |
-| Backend   | `./scripts/test-backend.sh`  |
-
-Because the scripts are the single source of truth for the validation commands,
-local and CI behaviour cannot drift apart.
-
-### Running everything in Docker
-
-If you would rather not install the native toolchain locally, the
-[Dockerfile](./Dockerfile) type-checks and tests both halves inside a container —
-see [Building with Docker](#building-with-docker) below.
-
----
-
-## Building with Docker
-
-GlowSnap ships a [multi-stage `Dockerfile`](./Dockerfile) that provides a fully
-reproducible Linux build environment. It installs the native toolchain (Go,
-Node, Wails/WebKitGTK 4.1 system libraries) inside an isolated container, builds
-the frontend, runs the test suite, and compiles the final binary.
-
-This container is **strictly for building and testing** — it does not run the
-GUI and does not forward X11/Wayland, DBus, or audio.
-
-> **Prerequisite:** the build uses BuildKit, which is enabled by default in
-> modern Docker. On older Docker versions set `DOCKER_BUILDKIT=1`.
-
-### Build the binary (and run the tests)
-
-The tests run as part of the build. The default final stage (`artifacts`) is a
-minimal image containing only the compiled binary at `/glowsnap`:
+GlowSnap provides a multi-stage Dockerfile for reproducible builds and testing.
 
 ```bash
 docker build -t glowsnap:build .
 ```
 
-### Export only the binary
-
-Explicitly target the `artifacts` stage and write the binary to `./out`:
+Export the compiled binary:
 
 ```bash
 docker build --target artifacts -o out/ .
 ./out/glowsnap --version
 ```
 
-### Run the test suite inside the container
+Docker is intended for building and testing, not running the graphical application.
 
-Tag the runnable `builder` stage (it contains the Go toolchain and source, and
-its working directory is `/build`), then run the tests exactly as CI does:
-
-```bash
-docker build --target builder -t glowsnap:builder .
-docker run --rm glowsnap:builder go test -tags webkit2_41 ./...
-```
-
-### Build with a custom version string
-
-The injected version defaults to `dev`. Pass a release version with an `ARG`:
+For a portable Linux distribution package, use:
 
 ```bash
-docker build --build-arg VERSION=1.1.0 -t glowsnap:build .
+./scripts/build-appimage.sh
 ```
 
-### Portability note
+Note: Standard binaries dynamically link against system libraries, while AppImage provides a more self-contained distribution format.
 
-The resulting binary is a **reproducible Linux build**, but it is **not a
-universally portable binary across all Linux distributions**. GlowSnap links
-dynamically against GTK/WebKitGTK and other system libraries that must be
-present on the target machine at runtime. For a self-contained, distribution
-independent artifact, use the AppImage packaging (see `scripts/build-appimage.sh`).
+## 6. Technology & Documentation
 
----
+### Built With
 
-## Built With
+- **Go** — Backend and native system integration.
+- **Wails** — Desktop application framework.
+- **React + TypeScript** — User interface.
+- **Tailwind CSS** — Styling.
+- **shadcn/ui** — UI components.
+- **Konva** — Canvas-based editing.
 
-- **Go** — Backend and native system integration
-- **Wails** — Desktop application framework
-- **React + TypeScript** — User interface
-- **Tailwind CSS** — Styling
-- **shadcn/ui** — UI components
-- **Konva** — Canvas-based editing
+### Documentation
 
----
+Full documentation is available in the `docs/` directory:
 
+| Guide                                                 | Description                                                       |
+| ----------------------------------------------------- | ----------------------------------------------------------------- |
+| [User Documentation](./docs/user/README.md)           | Installation, features, settings, shortcuts, and troubleshooting. |
+| [Developer Documentation](./docs/developer/README.md) | Architecture, source code, testing, building, and releasing.      |
 
-### Future
+## 7. Contributing, Roadmap & License
 
-- Screenshot
-- Record tool
-- Advanced image editor
-- Productivity tools ecosystem
-- More native Linux integrations
+Contributions are welcome from developers, designers, testers, and Linux enthusiasts.
 
----
+Whether you want to report bugs, suggest features, or contribute code, your help is appreciated.
 
-## Documentation
+See `CONTRIBUTING.md` for contribution guidelines.
 
-Full documentation lives in [`docs/`](./docs):
+### Future Plans
 
-| Guide | Contents |
-| ----- | -------- |
-| [User documentation](./docs/user/README.md) | Installation, the palette, screenshots, the editor, recording, settings, shortcuts and troubleshooting |
-| [Developer documentation](./docs/developer/README.md) | Architecture, repository layout, backend and frontend internals, testing, building and releasing |
+- Enhanced screenshot capabilities.
+- Advanced screen recording.
+- More powerful image editing tools.
+- Productivity tools ecosystem.
+- Additional native Linux integrations.
 
----
+### Vision
 
-## Contributing
+GlowSnap aims to become more than a screenshot tool: a collection of beautiful, simple, and open-source productivity tools designed specifically for Linux users.
 
-Contributions are welcome!
+### License
 
-Whether you are a developer, designer, tester, or Linux enthusiast, you can help improve GlowSnap.
+GlowSnap is licensed under the **MIT License**.
 
-Check out our contribution guide:
-
-```
-CONTRIBUTING.md
-```
-
----
-
-## License
-
-GlowSnap is licensed under the MIT License.
-
-You are free to use, modify, and distribute this software.
-
----
-
-## Vision
-
-GlowSnap is not only a screenshot tool.
-
-The goal is to build a collection of beautiful, simple, and open-source productivity tools designed specifically for Linux users.
+You are free to use, modify, and distribute the software.
