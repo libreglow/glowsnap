@@ -13,3 +13,6 @@ appimagetool-*.AppImage
 AppImage/
 
 release/
+
+/target/
+/src-tauri/target/
