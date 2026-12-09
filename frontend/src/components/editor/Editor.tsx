@@ -23,7 +23,7 @@ import {
   SaveFileDialog,
   WriteFile,
   GetSettings,
-} from "../../../wailsjs/go/main/App";
+} from "@/lib/desktop/app";
 import {
   EDITOR_SHORTCUTS,
   TOOL_SHORTCUTS,

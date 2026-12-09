@@ -1,0 +1,51 @@
+/**
+ * Desktop adapter — App command bindings.
+ *
+ * Phase 0: thin re-export of the generated Wails bindings. Feature code must
+ * import from here (or `@/lib/desktop`) instead of `wailsjs/go/main/App`.
+ * A future Tauri backend can replace this module without touching the UI.
+ */
+export {
+  CancelPaletteAreaCapture,
+  CancelRecording,
+  CompletePaletteAreaScreenshot,
+  DeleteRecording,
+  DeleteScreenshot,
+  GetAppVersion,
+  GetCustomResolutionLimits,
+  GetHomeDir,
+  GetRecordingsBaseURL,
+  GetResolutionPresets,
+  GetSavedMicrophone,
+  GetScreenshotsBaseURL,
+  GetSettings,
+  GetSystemAudioSupported,
+  GetVideosDir,
+  ListMicrophones,
+  ListRecordings,
+  ListScreenshots,
+  OpenToolsPalette,
+  PauseRecording,
+  RenameRecording,
+  RenameScreenshot,
+  ResetSettings,
+  ResizeToPalette,
+  ResizeToPreferences,
+  ResizeToRecord,
+  ResizeToSettings,
+  ResizeToStudio,
+  ResumeRecording,
+  SaveFileDialog,
+  SaveMicrophone,
+  SaveRecordingDefaults,
+  SelectDirectory,
+  SetMicEnabled,
+  SetSystemEnabled,
+  StartPaletteAreaCapture,
+  StartRecording,
+  StopRecording,
+  TakeAreaScreenshot,
+  TakeScreenshot,
+  UpdateSettings,
+  WriteFile,
+} from "../../../wailsjs/go/main/App";

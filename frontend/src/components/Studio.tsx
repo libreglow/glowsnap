@@ -19,7 +19,7 @@ import {
   RenameScreenshot,
   DeleteScreenshot,
   GetSettings,
-} from "../../wailsjs/go/main/App";
+} from "@/lib/desktop/app";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import Editor from "@/components/editor/Editor";
 import { CustomFontsProvider } from "@/lib/customFonts";

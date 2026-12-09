@@ -11,12 +11,12 @@ import {
 } from "@tests/test-support/wails";
 
 // The factory is hoisted, so the helper is imported lazily inside it.
-vi.mock("@wailsjs/go/main/App", async () => {
+vi.mock("@/lib/desktop/app", async () => {
   const { wailsModuleMock } = await import("@tests/test-support/wails");
   return wailsModuleMock();
 });
 
-const App = await import("@wailsjs/go/main/App");
+const App = await import("@/lib/desktop/app");
 
 function wails(): WailsModule {
   return App as unknown as WailsModule;

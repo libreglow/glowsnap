@@ -1,5 +1,5 @@
 import Konva from "konva";
-import type { main, screencast, settings } from "../../wailsjs/go/models";
+import type { main, screencast, settings } from "@/lib/desktop/models";
 
 export type Screenshot = main.ScreenshotInfo;
 export type AudioDevice = screencast.AudioDevice;

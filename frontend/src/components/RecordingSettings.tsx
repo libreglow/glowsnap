@@ -8,7 +8,7 @@ import {
   GetSavedMicrophone,
   GetSettings,
   GetResolutionPresets,
-} from "../../wailsjs/go/main/App";
+} from "@/lib/desktop/app";
 import type {
   AudioDevice,
   ResolutionPreset,

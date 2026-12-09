@@ -4,7 +4,7 @@ import {
   WindowFullscreen,
   WindowShow,
   LogInfo,
-} from "../wailsjs/runtime/runtime";
+} from "@/lib/desktop/runtime";
 import {
   ResizeToPalette,
   ResizeToStudio,
@@ -25,7 +25,7 @@ import {
   SetMicEnabled,
   SetSystemEnabled,
   GetSettings,
-} from "../wailsjs/go/main/App";
+} from "@/lib/desktop/app";
 import { AnimatePresence } from "framer-motion";
 import Palette from "./components/Palette";
 import Studio from "./components/Studio";

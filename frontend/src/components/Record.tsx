@@ -8,9 +8,9 @@ import {
   UpdateSettings,
   DeleteRecording,
   RenameRecording,
-} from "../../wailsjs/go/main/App";
-import { settings } from "../../wailsjs/go/models";
-import { EventsOn } from "../../wailsjs/runtime/runtime";
+} from "@/lib/desktop/app";
+import { settings } from "@/lib/desktop/models";
+import { EventsOn } from "@/lib/desktop/runtime";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { MediaCard } from "@/components/ui/media-card";
 

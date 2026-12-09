@@ -9,8 +9,8 @@ import {
   GetResolutionPresets,
   GetCustomResolutionLimits,
   SelectDirectory,
-} from "../../wailsjs/go/main/App";
-import { settings } from "../../wailsjs/go/models";
+} from "@/lib/desktop/app";
+import { settings } from "@/lib/desktop/models";
 import type {
   AppSettings,
   ResolutionLimits,

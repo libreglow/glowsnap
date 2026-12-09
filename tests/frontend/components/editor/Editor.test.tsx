@@ -7,7 +7,7 @@ import {
   type WailsModule,
 } from "@tests/test-support/wails";
 
-vi.mock("@wailsjs/go/main/App", async () => {
+vi.mock("@/lib/desktop/app", async () => {
   const { wailsModuleMock } = await import("@tests/test-support/wails");
   return wailsModuleMock();
 });
@@ -77,7 +77,7 @@ vi.mock("@/components/editor/Canvas", async () => {
   };
 });
 
-const App = await import("@wailsjs/go/main/App");
+const App = await import("@/lib/desktop/app");
 const wails = () => App as unknown as WailsModule;
 
 const lastProps = () => canvasMock.mock.calls.at(-1)![0];

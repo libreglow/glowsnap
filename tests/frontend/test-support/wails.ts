@@ -2,8 +2,9 @@ import { vi } from "vitest";
 import type { AppSettings, ShapeConfig } from "@/types/types";
 
 /**
- * Every binding used by the React tree, so a component test can mock the whole
- * generated module with a single call and then override just what it needs.
+ * Every desktop App binding used by the React tree. Component tests mock
+ * `@/lib/desktop/app` (and `@/lib/desktop/runtime`) with these names, then
+ * override just what each suite needs.
  */
 export const WAILS_BINDINGS = [
   "ResizeToPalette",

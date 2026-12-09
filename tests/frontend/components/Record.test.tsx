@@ -10,18 +10,18 @@ import {
   type WailsModule,
 } from "@tests/test-support/wails";
 
-vi.mock("@wailsjs/go/main/App", async () => {
+vi.mock("@/lib/desktop/app", async () => {
   const { wailsModuleMock } = await import("@tests/test-support/wails");
   return wailsModuleMock();
 });
 
-vi.mock("@wailsjs/runtime/runtime", async () => {
+vi.mock("@/lib/desktop/runtime", async () => {
   const { runtimeModuleMock } = await import("@tests/test-support/wails");
   return runtimeModuleMock();
 });
 
-const App = await import("@wailsjs/go/main/App");
-const Runtime = await import("@wailsjs/runtime/runtime");
+const App = await import("@/lib/desktop/app");
+const Runtime = await import("@/lib/desktop/runtime");
 const wails = () => App as unknown as WailsModule;
 const runtime = () => Runtime as unknown as WailsModule;
 
